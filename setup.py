@@ -7,7 +7,7 @@ DISTNAME = "complex_number"
 AUTHOR = "Enzo Baraldi"
 # AUTHOR_EMAIL = ""
 
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 ISRELEASED = True
 
 DESCRIPTION = "This is a simple complex number python package."
@@ -62,6 +62,7 @@ def setup_package() -> None:
         url=URL,
         classifiers=CLASSIFIERS,
         packages=PACKAGES,
+        package_data={"complex_number": ["py.typed"]},
         python_requires=PYTHON_REQUIRES,
         install_requires=INSTALL_REQUIRES,
         keywords=KEYWORDS,

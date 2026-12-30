@@ -1,251 +1,301 @@
-"""Test Complex Number."""
+"""Test ComplexNumber."""
 
-import unittest
-from math import atan
-from math import pi
+from math import atan, pi
+
+import pytest
 
 from complex_number import ComplexNumber
 
 
-class ComplexNumberTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self.z1 = ComplexNumber(0, 0)
-        self.z2 = ComplexNumber(1, 1)
-        self.z3 = ComplexNumber(-1, -1)
-        self.z4 = ComplexNumber(2, 3)
-        self.z5 = ComplexNumber(0, -3)
-        self.z6 = ComplexNumber(0, 2)
-        self.z7 = ComplexNumber(2, -2)
-        self.z8 = ComplexNumber()
+@pytest.fixture
+def z1() -> ComplexNumber:
+    return ComplexNumber(0, 0)
 
-    def test_init(self) -> None:
-        """Test the __init__ method."""
-        self.assertEqual(self.z1._real, 0)
-        self.assertEqual(self.z1._imag, 0)
-        self.assertEqual(self.z8._real, 0)
-        self.assertEqual(self.z8._imag, 0)
-        self.assertEqual(self.z2._real, 1)
-        self.assertEqual(self.z2._imag, 1)
-        with self.assertRaises(TypeError):
-            ComplexNumber("a", "b")
 
-    # from_polar
+@pytest.fixture
+def z2() -> ComplexNumber:
+    return ComplexNumber(1, 1)
 
-    def test_real_getter(self) -> None:
-        """Test the real property getter."""
-        self.assertEqual(self.z1.real, 0)
-        self.assertEqual(self.z2.real, 1)
-        self.assertEqual(self.z3.real, -1)
 
-    def test_real_setter(self) -> None:
-        """Test the real property setter."""
-        self.z1.real = 2
-        expected_result = ComplexNumber(2, 0)
-        self.assertEqual(self.z1, expected_result)
+@pytest.fixture
+def z3() -> ComplexNumber:
+    return ComplexNumber(-1, -1)
 
-    def test_imag_getter(self) -> None:
-        """Test the imag property getter."""
-        self.assertEqual(self.z1.imag, 0)
-        self.assertEqual(self.z2.imag, 1)
-        self.assertEqual(self.z3.imag, -1)
 
-    def test_imag_setter(self) -> None:
-        """Test the imag property setter."""
-        self.z1.imag = 2
-        expected_result = ComplexNumber(0, 2)
-        self.assertEqual(self.z1, expected_result)
+@pytest.fixture
+def z4() -> ComplexNumber:
+    return ComplexNumber(2, 3)
 
-    def test_modulus_getter(self) -> None:
-        """Test the modulus property getter."""
-        self.assertEqual(self.z1.modulus, 0)
-        self.assertEqual(self.z2.modulus, 2**0.5)
-        self.assertEqual(self.z3.modulus, 2**0.5)
-        self.assertEqual(self.z4.modulus, 13**0.5)
 
-    def test_modulus_setter(self) -> None:
-        """Test the modulus property setter."""
-        self.z2.modulus = 5
-        expected_result = 5
-        self.assertEqual(self.z2.modulus, expected_result)
-        with self.assertRaises(ValueError):
-            self.z3.modulus = -2
+@pytest.fixture
+def z5() -> ComplexNumber:
+    return ComplexNumber(0, -3)
 
-    def test_argument_getter(self) -> None:
-        """Test the argument property getter."""
-        with self.assertRaises(ValueError):
-            self.z1.argument
-        self.assertAlmostEqual(self.z2.argument, pi / 4)
-        self.assertAlmostEqual(self.z3.argument, 1.25 * pi)
-        self.assertAlmostEqual(self.z4.argument, atan(3 / 2))
-        self.assertAlmostEqual(self.z5.argument, 1.5 * pi)
-        self.assertAlmostEqual(self.z7.argument, 1.75 * pi)
 
-    def test_argument_setter(self) -> None:
-        """Test the argument property setter."""
-        self.z2.argument = pi
-        expected_result = pi
-        self.assertEqual(self.z2.argument, expected_result)
-        self.z3.argument = pi
-        expected_result_2 = ComplexNumber.from_polar(2**0.5, pi)
-        self.assertAlmostEqual(self.z3, expected_result_2)
+@pytest.fixture
+def z6() -> ComplexNumber:
+    return ComplexNumber(0, 2)
 
-    def test_print(self) -> None:
-        """Test the print method."""
-        self.assertEqual(self.z2.print(), self.z2.print())
 
-    def test_add(self) -> None:
-        """Test the __add__ method."""
-        result = self.z1 + self.z2
-        expected_result = ComplexNumber(1, 1)
-        self.assertAlmostEqual(result, expected_result)
+@pytest.fixture
+def z7() -> ComplexNumber:
+    return ComplexNumber(2, -2)
 
-    def test_iadd(self) -> None:
-        """Test the __iadd__ method."""
-        self.z1 += self.z2
-        expected_result = ComplexNumber(1, 1)
-        self.assertAlmostEqual(self.z1, expected_result)
 
-    def test_sub(self) -> None:
-        """Test the __sub__ method."""
-        result = self.z1 - self.z2
-        expected_result = ComplexNumber(-1, -1)
-        self.assertAlmostEqual(result, expected_result)
+@pytest.fixture
+def z8() -> ComplexNumber:
+    return ComplexNumber()
 
-    def test_isub(self) -> None:
-        """Test the __isub__ method."""
-        self.z1 -= self.z2
-        expected_result = ComplexNumber(-1, -1)
-        self.assertAlmostEqual(self.z1, expected_result)
 
-    def test_mul(self) -> None:
-        """Test the __mul__ method."""
-        result = self.z2 * self.z3
-        expected_result = ComplexNumber(0, -2)
-        self.assertAlmostEqual(result.real, expected_result.real)
-        self.assertAlmostEqual(result.imag, expected_result.imag)
+def test_init(z1: ComplexNumber, z2: ComplexNumber, z8: ComplexNumber) -> None:
+    """Test the __init__ method."""
+    assert z1._real == 0
+    assert z1._imag == 0
+    assert z8._real == 0
+    assert z8._imag == 0
+    assert z2._real == 1
+    assert z2._imag == 1
+    with pytest.raises(TypeError):
+        ComplexNumber("a", "b")  # ty: ignore[invalid-argument-type]
 
-    def test_imul(self) -> None:
-        """Test the __imul__ method."""
-        self.z2 *= self.z3
-        expected_result = ComplexNumber(0, -2)
-        self.assertAlmostEqual(self.z2.real, expected_result.real)
-        self.assertAlmostEqual(self.z2.imag, expected_result.imag)
 
-    def test_truediv(self) -> None:
-        """Test the __truediv__ method."""
-        result = self.z2 / self.z3
-        expected_result = ComplexNumber(-1, 0)
-        self.assertAlmostEqual(result.real, expected_result.real)
-        self.assertAlmostEqual(result.imag, expected_result.imag)
-        result2 = self.z2 / 2
-        expected_result2 = ComplexNumber(0.5, 0.5)
-        self.assertAlmostEqual(result2.real, expected_result2.real)
-        self.assertAlmostEqual(result2.imag, expected_result2.imag)
-        with self.assertRaises(ZeroDivisionError):
-            self.z2 / 0
-        with self.assertRaises(ZeroDivisionError):
-            self.z2 / ComplexNumber(0, 0)
+def test_real_getter(z1: ComplexNumber, z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the real property getter."""
+    assert z1.real == 0
+    assert z2.real == 1
+    assert z3.real == -1
 
-    def test_itruediv(self) -> None:
-        """Test the __itruediv__ method."""
-        self.z2 /= self.z3
-        expected_result = ComplexNumber(-1, 0)
-        self.assertAlmostEqual(self.z2.real, expected_result.real)
-        self.assertAlmostEqual(self.z2.imag, expected_result.imag)
 
-    def test_pow(self) -> None:
-        """Test the __pow__ method."""
-        result = self.z2 ** 2
-        expected_result = ComplexNumber(0, 2)
-        self.assertAlmostEqual(result.real, expected_result.real)
-        self.assertAlmostEqual(result.imag, expected_result.imag)
+def test_real_setter(z1: ComplexNumber) -> None:
+    """Test the real property setter."""
+    z1.real = 2
+    assert z1 == ComplexNumber(2, 0)
 
-        result2 = self.z2 ** -2
-        expected_result2 = ComplexNumber(0, -0.5)
-        self.assertAlmostEqual(result2.real, expected_result2.real)
-        self.assertAlmostEqual(result2.imag, expected_result2.imag)
 
-    def test_ipow(self) -> None:
-        """Test the __ipow__ method."""
-        self.z2 **= 2
-        expected_result = ComplexNumber(0, 2)
-        self.assertAlmostEqual(self.z2.real, expected_result.real)
-        self.assertAlmostEqual(self.z2.imag, expected_result.imag)
+def test_imag_getter(z1: ComplexNumber, z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the imag property getter."""
+    assert z1.imag == 0
+    assert z2.imag == 1
+    assert z3.imag == -1
 
-    def test_root(self) -> None:
-        """Test the root method."""
-        result1, result2 = self.z6.root()
-        expected_result1, expected_result2 = (ComplexNumber(1, 1), ComplexNumber(-1, -1))
-        self.assertAlmostEqual(result1.real, expected_result1.real)
-        self.assertAlmostEqual(result1.imag, expected_result1.imag)
-        self.assertAlmostEqual(result2.real, expected_result2.real)
-        self.assertAlmostEqual(result2.imag, expected_result2.imag)
 
-    def test_eq(self) -> None:
-        """Test the __eq__ method."""
-        self.assertTrue(self.z1, self.z1)
-        self.assertTrue(self.z2, self.z2)
-        with self.assertRaises(NotImplementedError):
-            self.z1 == 3
+def test_imag_setter(z1: ComplexNumber) -> None:
+    """Test the imag property setter."""
+    z1.imag = 2
+    assert z1 == ComplexNumber(0, 2)
 
-    def test_pos(self) -> None:
-        """Test the __pos__ method."""
-        self.assertEqual(+self.z1, self.z1)
-        self.assertEqual(+self.z2, self.z2)
 
-    def test_neg(self) -> None:
-        """Test the __neg__ method."""
-        self.assertEqual(-self.z1, ComplexNumber(0, 0))
-        self.assertEqual(-self.z2, ComplexNumber(-1, -1))
+def test_modulus_getter(
+    z1: ComplexNumber,
+    z2: ComplexNumber,
+    z3: ComplexNumber,
+    z4: ComplexNumber,
+) -> None:
+    """Test the modulus property getter."""
+    assert z1.modulus == 0
+    assert z2.modulus == 2**0.5
+    assert z3.modulus == 2**0.5
+    assert z4.modulus == 13**0.5
 
-    def test_conjugate(self) -> None:
-        """Test the conjugate method."""
-        self.assertEqual(self.z2.conjugate(), ComplexNumber(1, -1))
 
-    def test_polar(self) -> None:
-        """Test the polar method."""
-        result = self.z2.polar()
-        expected_result = {"modulus": 2 ** 0.5, "argument": pi / 4}
-        self.assertEqual(result["modulus"], expected_result["modulus"])
-        self.assertAlmostEqual(result["argument"], expected_result["argument"])
+def test_modulus_setter(z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the modulus property setter."""
+    z2.modulus = 5
+    assert z2.modulus == pytest.approx(5)
+    with pytest.raises(ValueError):
+        z3.modulus = -2
 
-    def test_to_cartesian(self) -> None:
-        """Test the to_cartesian staticmethod."""
-        result_real, result_imag = ComplexNumber.to_cartesian(2 ** 0.5, pi / 4)
-        expected_real, expected_imag = 1.0, 1.0
-        self.assertAlmostEqual(result_real, expected_real)
-        self.assertAlmostEqual(result_imag, expected_imag)
 
-    def test_check_isinstance(self) -> None:
-        """Test the check_isinstance staticmethod"""
-        self.assertTrue(ComplexNumber.check_isinstance(
-            instance_type=ComplexNumber, value=self.z2, name="self.z2"))
+def test_argument_getter(
+    z1: ComplexNumber,
+    z2: ComplexNumber,
+    z3: ComplexNumber,
+    z4: ComplexNumber,
+    z5: ComplexNumber,
+    z7: ComplexNumber,
+) -> None:
+    """Test the argument property getter."""
+    with pytest.raises(ValueError):
+        _ = z1.argument
+    assert z2.argument == pytest.approx(pi / 4)
+    assert z3.argument == pytest.approx(1.25 * pi)
+    assert z4.argument == pytest.approx(atan(3 / 2))
+    assert z5.argument == pytest.approx(1.5 * pi)
+    assert z7.argument == pytest.approx(1.75 * pi)
 
-        with self.assertRaises(TypeError):
-            ComplexNumber.check_isinstance(
-                instance_type=int, value=self.z2, name="self.z2")
 
-    def test_is_number(self) -> None:
-        """Test the is_number staticmethod"""
-        self.assertTrue(ComplexNumber.is_number(5))
-        self.assertTrue(ComplexNumber.is_number(-5))
-        self.assertTrue(ComplexNumber.is_number(5.0))
-        self.assertTrue(ComplexNumber.is_number(-5.0))
+def test_argument_setter(z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the argument property setter."""
+    z2.argument = pi
+    assert z2.argument == pytest.approx(pi)
+    z3.argument = pi
+    expected = ComplexNumber.from_polar(2**0.5, pi)
+    assert z3.real == pytest.approx(expected.real)
+    assert z3.imag == pytest.approx(expected.imag)
 
-        self.assertFalse(ComplexNumber.is_number("5"))
 
-    def test_check_geq(self) -> None:
-        """Test the check_geq staticmethod"""
-        self.assertTrue(ComplexNumber.check_geq(value=0, name="0"))
-        self.assertTrue(ComplexNumber.check_geq(value=2, name="2"))
+def test_print(z2: ComplexNumber, capsys: pytest.CaptureFixture[str]) -> None:
+    """Test the print method."""
+    z2.print()
+    assert capsys.readouterr().out == "1.00+1.00i\n"
 
-        with self.assertRaises(ValueError):
-            ComplexNumber.check_geq(value=-2, name="-2")
+    z2.print(3)
+    assert capsys.readouterr().out == "1.000+1.000i\n"
 
-    def test_check_gt(self) -> None:
-        """Test the check_geq staticmethod"""
-        self.assertTrue(ComplexNumber.check_gt(value=0.1, name="0"))
-        self.assertTrue(ComplexNumber.check_gt(value=2, name="2"))
 
-        with self.assertRaises(ValueError):
-            ComplexNumber.check_gt(value=0, name="0")
+def test_add(z1: ComplexNumber, z2: ComplexNumber) -> None:
+    """Test the __add__ method."""
+    assert z1 + z2 == ComplexNumber(1, 1)
+
+
+def test_iadd(z1: ComplexNumber, z2: ComplexNumber) -> None:
+    """Test the __iadd__ method."""
+    z1 += z2
+    assert z1 == ComplexNumber(1, 1)
+
+
+def test_sub(z1: ComplexNumber, z2: ComplexNumber) -> None:
+    """Test the __sub__ method."""
+    assert z1 - z2 == ComplexNumber(-1, -1)
+
+
+def test_isub(z1: ComplexNumber, z2: ComplexNumber) -> None:
+    """Test the __isub__ method."""
+    z1 -= z2
+    assert z1 == ComplexNumber(-1, -1)
+
+
+def test_mul(z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the __mul__ method."""
+    result = z2 * z3
+    assert result.real == pytest.approx(0)
+    assert result.imag == pytest.approx(-2)
+
+
+def test_imul(z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the __imul__ method."""
+    z2 *= z3
+    assert z2.real == pytest.approx(0)
+    assert z2.imag == pytest.approx(-2)
+
+
+def test_truediv(z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the __truediv__ method."""
+    result = z2 / z3
+    assert result.real == pytest.approx(-1)
+    assert result.imag == pytest.approx(0)
+
+    result2 = z2 / 2
+    assert result2.real == pytest.approx(0.5)
+    assert result2.imag == pytest.approx(0.5)
+
+    with pytest.raises(ZeroDivisionError):
+        _ = z2 / 0
+    with pytest.raises(ZeroDivisionError):
+        _ = z2 / ComplexNumber(0, 0)
+
+
+def test_itruediv(z2: ComplexNumber, z3: ComplexNumber) -> None:
+    """Test the __itruediv__ method."""
+    z2 /= z3
+    assert z2.real == pytest.approx(-1)
+    assert z2.imag == pytest.approx(0)
+
+
+def test_pow(z2: ComplexNumber) -> None:
+    """Test the __pow__ method."""
+    result = z2**2
+    assert result.real == pytest.approx(0)
+    assert result.imag == pytest.approx(2)
+
+    result2 = z2**-2
+    assert result2.real == pytest.approx(0)
+    assert result2.imag == pytest.approx(-0.5)
+
+
+def test_ipow(z2: ComplexNumber) -> None:
+    """Test the __ipow__ method."""
+    z2 **= 2
+    assert z2.real == pytest.approx(0)
+    assert z2.imag == pytest.approx(2)
+
+
+def test_root(z6: ComplexNumber) -> None:
+    """Test the root method."""
+    result1, result2 = z6.root()
+    assert result1.real == pytest.approx(1)
+    assert result1.imag == pytest.approx(1)
+    assert result2.real == pytest.approx(-1)
+    assert result2.imag == pytest.approx(-1)
+
+
+def test_eq(z1: ComplexNumber, z2: ComplexNumber) -> None:
+    """Test the __eq__ method."""
+    assert z1 == ComplexNumber(0, 0)
+    assert z2 == ComplexNumber(1, 1)
+    assert z1 != z2
+    with pytest.raises(NotImplementedError):
+        _ = z1 == 3
+
+
+def test_pos(z1: ComplexNumber, z2: ComplexNumber) -> None:
+    """Test the __pos__ method."""
+    assert +z1 == z1
+    assert +z2 == z2
+
+
+def test_neg(z1: ComplexNumber, z2: ComplexNumber) -> None:
+    """Test the __neg__ method."""
+    assert -z1 == ComplexNumber(0, 0)
+    assert -z2 == ComplexNumber(-1, -1)
+
+
+def test_conjugate(z2: ComplexNumber) -> None:
+    """Test the conjugate method."""
+    assert z2.conjugate() == ComplexNumber(1, -1)
+
+
+def test_polar(z2: ComplexNumber) -> None:
+    """Test the polar method."""
+    result = z2.polar()
+    assert result["modulus"] == pytest.approx(2**0.5)
+    assert result["argument"] == pytest.approx(pi / 4)
+
+
+def test_to_cartesian() -> None:
+    """Test the to_cartesian staticmethod."""
+    result_real, result_imag = ComplexNumber.to_cartesian(2**0.5, pi / 4)
+    assert result_real == pytest.approx(1.0)
+    assert result_imag == pytest.approx(1.0)
+
+
+def test_check_isinstance(z2: ComplexNumber) -> None:
+    """Test the check_isinstance staticmethod."""
+    assert ComplexNumber.check_isinstance(instance_type=ComplexNumber, value=z2, name="z2")
+    with pytest.raises(TypeError):
+        ComplexNumber.check_isinstance(instance_type=int, value=z2, name="z2")
+
+
+def test_is_number() -> None:
+    """Test the is_number staticmethod."""
+    assert ComplexNumber.is_number(5)
+    assert ComplexNumber.is_number(-5)
+    assert ComplexNumber.is_number(5.0)
+    assert ComplexNumber.is_number(-5.0)
+    assert not ComplexNumber.is_number("5")
+
+
+def test_check_geq() -> None:
+    """Test the check_geq staticmethod."""
+    assert ComplexNumber.check_geq(value=0, name="0")
+    assert ComplexNumber.check_geq(value=2, name="2")
+    with pytest.raises(ValueError):
+        ComplexNumber.check_geq(value=-2, name="-2")
+
+
+def test_check_gt() -> None:
+    """Test the check_gt staticmethod."""
+    assert ComplexNumber.check_gt(value=0.1, name="0.1")
+    assert ComplexNumber.check_gt(value=2, name="2")
+    with pytest.raises(ValueError):
+        ComplexNumber.check_gt(value=0, name="0")

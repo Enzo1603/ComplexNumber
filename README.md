@@ -50,11 +50,11 @@ z1 *= z2
 print(z1 / z2)
 z1 /= z2
 
-print(z1 ** 3)
+print(z1**3)
 z1 **= 3
 
 print(z1.root())  # defaults to 2
-print(z1.root(3)) # returns a tuple of ComplexNumbers with all solutions
+print(z1.root(3))  # returns a tuple of ComplexNumbers with all solutions
 
 print(+z1)
 print(-z1)
@@ -67,7 +67,9 @@ print(z1.conjugate())
 
 print(z1.polar())  # returns dictionary with the keys: modulus and argument.
 
-print(ComplexNumber.to_cartesian(modulus=2, argument=math.pi))  # returns tuple with real and imag part.
+print(
+    ComplexNumber.to_cartesian(modulus=2, argument=math.pi)
+)  # returns tuple with real and imag part.
 ```
 
 ### Check for Equality

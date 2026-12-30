@@ -1,24 +1,34 @@
 SRC_CORE=complex_number
 SRC_TEST=tests
-SRC_BENCHMARK=benchmarks
 
-PYTHON=python
-PIP=pip
+UV=uv
 
 help:
 	@echo "Available Commands:"
+	@echo " install                 - Sync all dev dependencies with uv."
 	@echo " test                    - Run unit tests."
-	@echo " test-coverage           - Run unit tests and code coverage."
-	@echo " tests-coverage-html      - Run unit tests, code coverage and generate html."
-	@echo " benchmark                - Run benchmark tests."
+	@echo " test-coverage           - Run unit tests with coverage report."
+	@echo " test-coverage-html      - Run unit tests and generate HTML coverage report."
+	@echo " lint                    - Run ruff and ty checks."
+	@echo " format                  - Format code with ruff."
+
+install:
+	$(UV) sync --group dev
 
 test:
-	$(PYTHON) -m pytest $(SRC_TEST)
+	$(UV) run --group test pytest $(SRC_TEST)
 
 test-coverage:
-	$(PYTHON) -m pytest --cov=$(SRC_CORE) $(SRC_TEST)
-	$(PYTHON) -m codecov
-
+	$(UV) run --group test pytest --cov=$(SRC_CORE) $(SRC_TEST)
 
 test-coverage-html:
-	$(PYTHON) -m pytest --cov=$(SRC_CORE) $(SRC_TEST) --cov-report=html
+	$(UV) run --group test pytest --cov=$(SRC_CORE) $(SRC_TEST) --cov-report=html
+
+lint:
+	$(UV) run --group lint ruff check
+	$(UV) run --group lint ruff format --check
+	$(UV) run --group lint ty check
+
+format:
+	$(UV) run --group lint ruff check --fix
+	$(UV) run --group lint ruff format

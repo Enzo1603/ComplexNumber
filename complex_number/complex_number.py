@@ -1,12 +1,8 @@
-"""Complex Numbers class implementation
-"""
-
+"""Complex Numbers class implementation"""
 
 from copy import deepcopy
 from math import acos, cos, pi, sin
-from typing import Any
-from typing import Union
-
+from typing import Any, Union
 
 Number = int | float
 Complex_or_Number = Union["ComplexNumber", Number]
@@ -102,9 +98,7 @@ class ComplexNumber:
         Args:
             modulus (Number): New modulus.
         """
-        self.__class__.check_isinstance(
-            instance_type=Number, value=modulus, name="modulus"
-        )
+        self.__class__.check_isinstance(instance_type=Number, value=modulus, name="modulus")
         self.__class__.check_gt(value=modulus, name="modulus")
         argument = self.argument
         real, imag = self.__class__.to_cartesian(modulus, argument)
@@ -140,9 +134,7 @@ class ComplexNumber:
         Args:
             argument (Number): The new argument.
         """
-        self.__class__.check_isinstance(
-            instance_type=Number, value=argument, name="argument"
-        )
+        self.__class__.check_isinstance(instance_type=Number, value=argument, name="argument")
         modulus = self.modulus
         real, imag = self.__class__.to_cartesian(modulus, argument)
         self.real = real
@@ -165,9 +157,7 @@ class ComplexNumber:
         Returns:
             str: The complex number instance as a string.
         """
-        self.__class__.check_isinstance(
-            instance_type=int, value=precision, name="precision"
-        )
+        self.__class__.check_isinstance(instance_type=int, value=precision, name="precision")
         return f"{self.real:.{precision}f}{self.imag:+.{precision}f}i"
 
     def print(self, precision: int = 2) -> None:
@@ -192,7 +182,7 @@ class ComplexNumber:
         self.__class__.check_isinstance(
             instance_type=(self.__class__, Number), value=other, name="other"
         )
-        if self.__class__.is_number(other):
+        if isinstance(other, Number):
             other = self.__class__(real=other)
         real = self.real + other.real
         imag = self.imag + other.imag
@@ -213,7 +203,7 @@ class ComplexNumber:
         self.__class__.check_isinstance(
             instance_type=(self.__class__, Number), value=other, name="other"
         )
-        if self.__class__.is_number(other):
+        if isinstance(other, Number):
             other = self.__class__(real=other)
         real = self.real - other.real
         imag = self.imag - other.imag
@@ -234,7 +224,7 @@ class ComplexNumber:
         self.__class__.check_isinstance(
             instance_type=(self.__class__, Number), value=other, name="other"
         )
-        if self.__class__.is_number(other):
+        if isinstance(other, Number):
             other = self.__class__(real=other)
         modulus1, argument1 = self.modulus, self.argument
         modulus2, argument2 = other.modulus, other.argument
@@ -265,7 +255,7 @@ class ComplexNumber:
         self.__class__.check_isinstance(
             instance_type=(self.__class__, Number), value=other, name="other"
         )
-        if self.__class__.is_number(other):
+        if isinstance(other, Number):
             if other == 0:
                 raise ZeroDivisionError("You cannot divide by 0.")
             other = self.__class__(real=other)
@@ -295,9 +285,7 @@ class ComplexNumber:
             ComplexNumber: The result of raising the complex number instance to the power of the
             exponent.
         """
-        self.__class__.check_isinstance(
-            instance_type=Number, value=exponent, name="exponent"
-        )
+        self.__class__.check_isinstance(instance_type=Number, value=exponent, name="exponent")
         modulus, argument = self.modulus, self.argument
         result_modulus, result_argument = modulus**exponent, argument * abs(exponent)
         if exponent < 0:
@@ -331,7 +319,7 @@ class ComplexNumber:
 
         return tuple(results)
 
-    def __eq__(self, other: "ComplexNumber") -> bool:
+    def __eq__(self, other: object) -> bool:
         """Checks whether the real parts and the imaginary parts are equal.
 
         Args:
@@ -381,11 +369,9 @@ class ComplexNumber:
         Args:
             precision (int, optional): Set number of decimal places. Defaults to 2.
         """
-        self.__class__.check_isinstance(
-            instance_type=int, value=precision, name="precision"
-        )
+        self.__class__.check_isinstance(instance_type=int, value=precision, name="precision")
         modulus, argument = self.modulus, self.argument
-        print(f"{modulus:.{precision}f} cis({(argument/pi):.{precision}f} π)")
+        print(f"{modulus:.{precision}f} cis({(argument / pi):.{precision}f} π)")
 
     @staticmethod
     def to_cartesian(modulus: Number, argument: Number) -> tuple[float, float]:
@@ -435,9 +421,7 @@ class ComplexNumber:
         return isinstance(value, Number)
 
     @staticmethod
-    def check_geq(
-        *, compare_value: Number = 0, value: Number, name: str
-    ) -> None | bool:
+    def check_geq(*, compare_value: Number = 0, value: Number, name: str) -> None | bool:
         """Checks if value is greater or equal to compare_value. If not a ValueError is raised.
 
         Args:

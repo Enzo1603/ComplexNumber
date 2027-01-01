@@ -45,7 +45,7 @@ jobs:
           enable-cache: true
 
       - name: Install lint dependencies
-        run: uv sync --frozen --no-default-groups --group lint
+        run: uv sync --frozen --no-default-groups --group lint --group test
 
       - name: Run ruff check
         run: uv run --no-sync ruff check
